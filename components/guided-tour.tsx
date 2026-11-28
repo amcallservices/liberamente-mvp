@@ -12,20 +12,20 @@ const TOURS:Record<string,Tour>={
       {title:'Benvenuto su LIBERAMENTE',body:'Qui trovi ebook di autori italiani indipendenti. In un minuto ti mostriamo come trovare, provare e comprare il tuo prossimo libro.'},
       {target:'.site-header form[role="search"]',title:'Cerca un libro',body:'Scrivi un titolo, un autore o un tema: la ricerca guarda in tutto il catalogo.'},
       {target:'.lm-tabs',title:'Scegli la classifica',body:'Passa tra più venduti, più recensiti, novità e titoli inclusi in Plus.'},
-      {target:'.lm-stagepanel',title:'Sfoglia il libro',body:'Muovi il mouse sopra il libro per girarlo. Scorrendo la pagina, o con "Sfoglia il libro", si apre e mostra la quarta di copertina.'},
-      {target:'.lm-thumbs',title:'Cambia titolo',body:'Tocca o passa sopra una copertina per vederne i dettagli, il prezzo e il pulsante per scoprirlo.'},
+      {target:'.lm-s-tiles',title:'Le vetrine',body:'Qui trovi a colpo d’occhio i più venduti, le novità e i titoli inclusi in Plus. Tocca una copertina per aprire il libro.'},
+      {target:'.lm-shelf__track',title:'Scorri i libri',body:'Usa le frecce o scorri con il dito: per ogni libro vedi prezzo, recensioni e se è incluso in Plus.'},
       {target:'.lm-calc',title:'LIBERAMENTE Plus',body:'Con un solo abbonamento leggi tutti i titoli aderenti. Sposta il cursore per vedere quanto risparmi.'},
-      {target:'.lm-authors__copy',title:'Scrivi anche tu?',body:'Pubblica il tuo ebook: ricevi il 50% su ogni vendita, con pagamenti il 30 di ogni mese.'},
+      {target:'.lm-s-authors__copy',title:'Scrivi anche tu?',body:'Pubblica il tuo ebook: ricevi il 50% su ogni vendita, con pagamenti il 30 di ogni mese.'},
       {target:'.site-header nav a[href$="/catalogo"]',title:'Esplora il catalogo',body:'Da qui vedi tutti gli ebook, con filtri per genere, prezzo e valutazione. Buona lettura!'}
     ],
     en:[
       {title:'Welcome to LIBERAMENTE',body:'Ebooks by independent authors. In one minute we’ll show you how to find, try and buy your next book.'},
       {target:'.site-header form[role="search"]',title:'Search for a book',body:'Type a title, an author or a topic: the search covers the whole catalogue.'},
       {target:'.lm-tabs',title:'Pick a list',body:'Switch between best sellers, top reviewed, new releases and titles included in Plus.'},
-      {target:'.lm-stagepanel',title:'Leaf through the book',body:'Move your mouse over the book to turn it. Scroll down, or tap "Leaf through", and it opens to show the blurb.'},
-      {target:'.lm-thumbs',title:'Switch title',body:'Tap or hover a cover to see its details, price and a button to discover it.'},
+      {target:'.lm-s-tiles',title:'Store windows',body:'Best sellers, new releases and titles included in Plus at a glance. Tap a cover to open the book.'},
+      {target:'.lm-shelf__track',title:'Browse the books',body:'Use the arrows or swipe: each book shows its price, reviews and whether it is included in Plus.'},
       {target:'.lm-calc',title:'LIBERAMENTE Plus',body:'One subscription for every included title. Move the slider to see how much you save.'},
-      {target:'.lm-authors__copy',title:'Do you write?',body:'Publish your ebook and earn 50% on every sale, paid on the 30th of every month.'},
+      {target:'.lm-s-authors__copy',title:'Do you write?',body:'Publish your ebook and earn 50% on every sale, paid on the 30th of every month.'},
       {target:'.site-header nav a[href$="/catalogo"]',title:'Browse the catalogue',body:'See every ebook, with filters by genre, price and rating. Happy reading!'}
     ]
   }},
