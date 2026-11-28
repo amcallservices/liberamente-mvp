@@ -11,6 +11,7 @@ import './lettore/reading.css';
 import './faq/faq.css';
 import './editorial-refresh.css';
 import './home.css';
+import './home-store.css';
 import './catalogo/catalog.css';
 import './blog/blog.css';
 import './ebook/book.css';
