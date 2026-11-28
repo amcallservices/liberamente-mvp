@@ -73,6 +73,18 @@ export async function notifyAdminBookSubmitted({title, authorName, authorEmail, 
   });
 }
 
+export async function notifyAdminNewUser({name, email, locale, totalUsers}: {name?: string | null; email: string; locale: 'it' | 'en'; totalUsers?: number | null}) {
+  const safeName = escapeHtml(name || 'Nome non indicato');
+  const safeEmail = escapeHtml(email);
+  const when = new Intl.DateTimeFormat('it-IT', {dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome'}).format(new Date());
+  const total = typeof totalUsers === 'number' ? `<p>Utenti registrati in totale: <strong>${totalUsers}</strong></p>` : '';
+  return sendEmail({
+    to: process.env.ADMIN_EMAIL,
+    subject: `Nuovo utente registrato: ${name || email}`,
+    htmlContent: `<main style="font-family:Arial,sans-serif;line-height:1.5;color:#142533"><h1 style="color:#FF5A36">Nuovo utente su LIBERAMENTE</h1><p><strong>${safeName}</strong> si è appena registrato.</p><p>Email: ${safeEmail}<br>Data: ${when}<br>Versione del sito: ${locale === 'en' ? 'inglese' : 'italiana'}</p>${total}<p style="color:#5b6b75">L’utente deve ancora confermare l’indirizzo email dal link ricevuto.</p><p><a href="${siteUrl}/admin">Apri il pannello di amministrazione</a></p></main>`,
+  });
+}
+
 export async function notifyAuthorBookDecision({email, title, status, note}: {email?: string | null; title: string; status: ReviewStatus; note: string}) {
   const details = {
     published: {subject: `Il tuo ebook è stato pubblicato: ${title}`, heading: 'Il tuo ebook è stato approvato', text: 'Il libro è ora pubblicato e visibile nel catalogo LIBERAMENTE.'},
