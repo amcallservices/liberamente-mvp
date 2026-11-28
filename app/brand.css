@@ -149,3 +149,14 @@ header .language-switcher a.active-language {
   .site-header .brand::before { width: 190px; height: 38px; flex-basis: 38px; }
   .site-header .brand span { font-size: 10.5px !important; }
 }
+
+/* Logo più grande (il PNG ha proporzioni 3:1, quindi conta l'altezza).
+   Specificità più alta per superare le regole !important di storefront.css. */
+header.site-header .brand { gap: 4px !important; padding: 4px 0 6px !important; }
+header.site-header .brand::before { width: 240px !important; height: 80px !important; flex: 0 0 80px !important; }
+@media (max-width: 900px) {
+  header.site-header .brand::before { width: 198px !important; height: 66px !important; flex-basis: 66px !important; }
+}
+@media (max-width: 700px) {
+  header.site-header .brand::before { width: 192px !important; height: 64px !important; flex-basis: 64px !important; background-position: center !important; }
+}
