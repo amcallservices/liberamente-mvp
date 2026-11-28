@@ -11,8 +11,9 @@ const TOURS:Record<string,Tour>={
     it:[
       {title:'Benvenuto su LIBERAMENTE',body:'Qui trovi ebook di autori italiani indipendenti. In un minuto ti mostriamo come trovare, provare e comprare il tuo prossimo libro.'},
       {target:'.site-header form[role="search"]',title:'Cerca un libro',body:'Scrivi un titolo, un autore o un tema: la ricerca guarda in tutto il catalogo.'},
+      {target:'.lm-s-flip',title:'Sfoglia il libro',body:'Muovi il mouse sopra il libro per girarlo. Scorrendo la pagina, o con “Sfoglia il libro”, si apre; con le copertine piccole cambi titolo.'},
       {target:'.lm-tabs',title:'Scegli la classifica',body:'Passa tra più venduti, più recensiti, novità e titoli inclusi in Plus.'},
-      {target:'.lm-s-tiles',title:'Le vetrine',body:'Qui trovi a colpo d’occhio i più venduti, le novità e i titoli inclusi in Plus. Tocca una copertina per aprire il libro.'},
+      {target:'.lm-s-cats',title:'Esplora per genere',body:'Qui trovi i libri più amati dei generi più ricchi del catalogo. Con “Vedi tutti” apri il genere completo.'},
       {target:'.lm-shelf__track',title:'Scorri i libri',body:'Usa le frecce o scorri con il dito: per ogni libro vedi prezzo, recensioni e se è incluso in Plus.'},
       {target:'.lm-calc',title:'LIBERAMENTE Plus',body:'Con un solo abbonamento leggi tutti i titoli aderenti. Sposta il cursore per vedere quanto risparmi.'},
       {target:'.lm-s-authors__copy',title:'Scrivi anche tu?',body:'Pubblica il tuo ebook: ricevi il 50% su ogni vendita, con pagamenti il 30 di ogni mese.'},
@@ -21,8 +22,9 @@ const TOURS:Record<string,Tour>={
     en:[
       {title:'Welcome to LIBERAMENTE',body:'Ebooks by independent authors. In one minute we’ll show you how to find, try and buy your next book.'},
       {target:'.site-header form[role="search"]',title:'Search for a book',body:'Type a title, an author or a topic: the search covers the whole catalogue.'},
+      {target:'.lm-s-flip',title:'Leaf through the book',body:'Move your mouse over the book to turn it. Scroll down, or tap “Leaf through”, to open it; the small covers switch title.'},
       {target:'.lm-tabs',title:'Pick a list',body:'Switch between best sellers, top reviewed, new releases and titles included in Plus.'},
-      {target:'.lm-s-tiles',title:'Store windows',body:'Best sellers, new releases and titles included in Plus at a glance. Tap a cover to open the book.'},
+      {target:'.lm-s-cats',title:'Browse by genre',body:'The most loved books in the richest genres of the catalogue. “See all” opens the whole genre.'},
       {target:'.lm-shelf__track',title:'Browse the books',body:'Use the arrows or swipe: each book shows its price, reviews and whether it is included in Plus.'},
       {target:'.lm-calc',title:'LIBERAMENTE Plus',body:'One subscription for every included title. Move the slider to see how much you save.'},
       {target:'.lm-s-authors__copy',title:'Do you write?',body:'Publish your ebook and earn 50% on every sale, paid on the 30th of every month.'},

@@ -72,3 +72,60 @@ export function ChartsShelf({lists,locale}:{lists:Record<View,StoreBook[]>;local
     <Shelf books={books} locale={locale} ranked={view==='sales'} label={active.label}/>
   </section>;
 }
+
+export type FlipBook=StoreBook&{blurb:string};
+
+/** 3D book in the banner: tilts with the mouse, opens on scroll or with the button,
+ *  and the small covers switch title with a page-turn animation. */
+export function BookFlip({books,locale}:{books:FlipBook[];locale:MarketplaceLocale}){
+  const en=locale==='en';
+  const [sel,setSel]=useState(0);
+  const [flips,setFlips]=useState(0);
+  const [tilt,setTilt]=useState({rx:4,ry:24});
+  const [scrollOpen,setScrollOpen]=useState(0);
+  const [forced,setForced]=useState<number|null>(null);
+  const [reduced,setReduced]=useState(false);
+  const last=useRef(-1);
+  useEffect(()=>{
+    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const onScroll=()=>{const p=Math.round(Math.max(0,Math.min(1,window.scrollY/260))*20)/20;if(p!==last.current){last.current=p;setScrollOpen(p);setForced(null);}};
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    return ()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  const current=books[Math.min(sel,books.length-1)];
+  if(!current) return null;
+  const open=forced===null?scrollOpen:forced;
+  const choose=(i:number)=>{if(i!==sel){setSel(i);setFlips(f=>f+1);}};
+  const onMove=(e:React.MouseEvent<HTMLDivElement>)=>{if(reduced)return;const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-0.5,y=(e.clientY-r.top)/r.height-0.5;setTilt({ry:Math.round(24+x*36),rx:Math.round(4-y*18)});};
+  const href=marketplacePath(locale,`/ebook/${current.slug}`);
+  const bookStyle={transform:`translateX(${Math.round(open*50-25)}%) rotateX(${Math.round(tilt.rx*(1-open*0.7))}deg) rotateY(${Math.round(tilt.ry*(1-open*0.85))}deg)`};
+  const lidStyle={transform:`translateZ(16px) rotateY(${Math.round(-165*open)}deg)`};
+  const flipClass=flips===0?'':flips%2?'lm-flipA':'lm-flipB';
+  const badge=sel===0?(en?'The best seller':'Il più venduto'):(en?`No. ${sel+1} best seller`:`N° ${sel+1} tra i più venduti`);
+  return <div className="lm-s-flip" onMouseMove={onMove} onMouseLeave={()=>setTilt({rx:4,ry:24})}>
+    <div className="lm-stage">
+      <div className={flipClass} key={current.id}>
+        <Link href={href} aria-label={`${en?'Open':'Apri'} ${current.title}`} className="lm-booklink">
+          <div className="lm-book" style={bookStyle}>
+            <div className="lm-book__back"/><div className="lm-book__spine"/><div className="lm-book__pages"/><div className="lm-book__top"/>
+            <div className="lm-book__page" aria-hidden={open<0.5}>
+              <p className="lm-book__title">{current.title}</p>
+              <p className="lm-book__author">{current.author}</p>
+              <p className="lm-book__blurb">{current.blurb}</p>
+              <p className="lm-book__price">{eur(current.price_cents)}</p>
+            </div>
+            <div className="lm-book__lid" style={lidStyle}>
+              {current.cover?<img src={current.cover} alt={`${en?'Cover of':'Copertina di'} ${current.title}`}/>:<span className="lm-book__nocover">{current.title}</span>}
+              <div className="lm-book__inside"/>
+            </div>
+          </div>
+        </Link>
+      </div>
+    </div>
+    <div className="lm-s-flip__bar">
+      <p className="lm-s-flip__badge" aria-live="polite">{badge}</p>
+      <div className="lm-s-flip__thumbs">{books.map((book,i)=><button key={book.id} type="button" className={i===sel?'is-on':''} aria-pressed={i===sel} aria-label={`${en?'Show':'Mostra'} ${book.title}`} onClick={()=>choose(i)}>{book.cover?<img src={book.cover} alt=""/>:<span>{book.title}</span>}</button>)}</div>
+      <button type="button" className="lm-s-flip__toggle" onClick={()=>setForced(open>0.5?0:1)}>{open>0.5?(en?'Close the book':'Chiudi il libro'):(en?'Leaf through':'Sfoglia il libro')}</button>
+    </div>
+  </div>;
+}
