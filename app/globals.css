@@ -25,3 +25,5 @@
 /* Isola la pagina di anteprima locale dalla navigazione del sito esistente. */
 body:has(.lp-preview) .site-header,
 body:has(.lp-preview) .site-footer{display:none!important}
+/* Campo trappola per i bot nel modulo di registrazione: invisibile alle persone. */
+.hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
