@@ -2,7 +2,7 @@ type ReviewStatus = 'published' | 'rejected' | 'blocked';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://liberamente.site').replace(/\/$/, '');
 
-function escapeHtml(value: string) {
+export function escapeHtml(value: string) {
   return value.replace(/[&<>'"]/g, (character) => ({
     '&': '&amp;',
     '<': '&lt;',
@@ -18,7 +18,7 @@ function redactEmail(value: string) {
   return `${value.slice(0, 2)}***${value.slice(atIndex)}`;
 }
 
-async function sendEmail({to, subject, htmlContent}: {to?: string | null; subject: string; htmlContent: string}) {
+export async function sendEmail({to, subject, htmlContent}: {to?: string | null; subject: string; htmlContent: string}) {
   const apiKey = process.env.BREVO_API_KEY?.trim();
   const senderEmail = process.env.EMAIL_FROM?.trim();
   const recipientEmail = to?.trim();
