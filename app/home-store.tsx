@@ -86,9 +86,10 @@ export function BookFlip({books,locale}:{books:FlipBook[];locale:MarketplaceLoca
   const [forced,setForced]=useState<number|null>(null);
   const [reduced,setReduced]=useState(false);
   const last=useRef(-1);
+  const root=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const onScroll=()=>{const p=Math.round(Math.max(0,Math.min(1,window.scrollY/260))*20)/20;if(p!==last.current){last.current=p;setScrollOpen(p);setForced(null);}};
+    const onScroll=()=>{const el=root.current;if(!el)return;const r=el.getBoundingClientRect(),vh=window.innerHeight;const p=Math.round(Math.max(0,Math.min(1,(vh*0.9-r.top)/(vh*0.45)))*20)/20;if(p!==last.current){last.current=p;setScrollOpen(p);setForced(null);}};
     window.addEventListener('scroll',onScroll,{passive:true});onScroll();
     return ()=>window.removeEventListener('scroll',onScroll);
   },[]);
@@ -102,7 +103,7 @@ export function BookFlip({books,locale}:{books:FlipBook[];locale:MarketplaceLoca
   const lidStyle={transform:`translateZ(16px) rotateY(${Math.round(-165*open)}deg)`};
   const flipClass=flips===0?'':flips%2?'lm-flipA':'lm-flipB';
   const badge=sel===0?(en?'The best seller':'Il più venduto'):(en?`No. ${sel+1} best seller`:`N° ${sel+1} tra i più venduti`);
-  return <div className="lm-s-flip" onMouseMove={onMove} onMouseLeave={()=>setTilt({rx:4,ry:24})}>
+  return <div className="lm-s-flip" ref={root} onMouseMove={onMove} onMouseLeave={()=>setTilt({rx:4,ry:24})}>
     <div className="lm-stage">
       <div className={flipClass} key={current.id}>
         <Link href={href} aria-label={`${en?'Open':'Apri'} ${current.title}`} className="lm-booklink">
