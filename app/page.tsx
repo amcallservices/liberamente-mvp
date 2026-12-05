@@ -4,6 +4,7 @@ import {admin} from '@/lib/supabase/admin';
 import {coverUrl,COVER_THUMB} from '@/lib/covers';
 import {eur} from '@/lib/money';
 import {BookFlip,ChartsShelf,Shelf,type FlipBook,type StoreBook} from './home-store';
+import {BookRing} from './home-ring';
 import {PlusCalculator} from './plus-calculator';
 import {marketplaceLocale,marketplacePath} from '@/lib/marketplace';
 import {seoLocale,storefrontMetadata} from '@/lib/seo';
@@ -37,15 +38,16 @@ export default async function Home({searchParams}:{searchParams:Promise<{market?
   const authorNames=[...new Set(books.map(book=>book.author).filter(name=>name&&!/indipendente|independent/i.test(name)))].slice(0,3);
   const authorList=authorNames.length>1?`${authorNames.slice(0,-1).join(', ')} ${english?'and':'e'} ${authorNames[authorNames.length-1]}`:authorNames[0];
   const flipBooks=bestSellers.slice(0,3);
+  const ringBooks=[...new Map([...bestSellers,...plusPicks,...newReleases,...books].filter(book=>book.cover).map(book=>[book.id,book])).values()].slice(0,14);
 
   const t=english?{
-    bannerTitle:'Read without limits with LIBERAMENTE Plus',bannerCopy:'Every included ebook by independent authors, for one monthly price. Cancel anytime.',perMonth:'per month',tryPlus:'Discover Plus',browse:'Browse the catalogue',
+    bannerTitle:'Read without limits with LIBERAMENTE Plus',momentTitle:'Leaf through the best sellers',momentCopy:'The three books readers buy most on LIBERAMENTE. Open them here, then carry on from their page.',bannerCopy:'Every included ebook by independent authors, for one monthly price. Cancel anytime.',perMonth:'per month',tryPlus:'Discover Plus',browse:'Browse the catalogue',
     seeAll:'See all',publish:'Publish your ebook',
     category:'Popular in',plusTitle:'How much do you save with Plus?',plusCopy:'With LIBERAMENTE Plus you read the included ebooks in sequence, without downloads. Every page you read goes towards the authors’ share.',
     authorsTitle:'From draft to reader',authorsCopy:'Upload your manuscript, follow the review and track sales and royalties in one place. If the book is still to be written, Scrittore.site helps you from the first page.',write:'Write your book',royalty:'royalties on every non-refunded sale, paid on the 30th of every month.',already:'Already publishing on LIBERAMENTE:',
     emptyTitle:'The library is taking shape',empty:'The first approved ebooks will be available here soon.',submit:'Submit an ebook for review',
   }:{
-    bannerTitle:'Leggi senza limiti con LIBERAMENTE Plus',bannerCopy:'Tutti gli ebook aderenti di autori indipendenti, a un solo prezzo al mese. Annulli quando vuoi.',perMonth:'al mese',tryPlus:'Scopri Plus',browse:'Sfoglia il catalogo',
+    bannerTitle:'Leggi senza limiti con LIBERAMENTE Plus',momentTitle:'Sfoglia i più venduti',momentCopy:'I tre libri più acquistati dai lettori di LIBERAMENTE. Aprili qui, poi continua dalla loro pagina.',bannerCopy:'Tutti gli ebook aderenti di autori indipendenti, a un solo prezzo al mese. Annulli quando vuoi.',perMonth:'al mese',tryPlus:'Scopri Plus',browse:'Sfoglia il catalogo',
     seeAll:'Vedi tutti',publish:'Pubblica il tuo ebook',
     category:'I più amati in',plusTitle:'Quanto risparmi con Plus?',plusCopy:'Con LIBERAMENTE Plus leggi in sequenza gli ebook aderenti, senza download. Ogni pagina che leggi va a comporre la quota degli autori.',
     authorsTitle:'Dalla bozza al lettore',authorsCopy:'Carica il manoscritto, segui la revisione e controlla vendite e royalty in un unico spazio. Se il libro è ancora da scrivere, Scrittore.site ti accompagna dalla prima pagina.',write:'Scrivi il tuo libro',royalty:'di royalty su ogni vendita non rimborsata, con pagamenti il 30 di ogni mese.',already:'Su LIBERAMENTE pubblicano già',
@@ -55,20 +57,19 @@ export default async function Home({searchParams}:{searchParams:Promise<{market?
   if(!books.length) return <div className="lm-store"><div className="lm-s-wrap lm-s-empty"><h1>{t.emptyTitle}</h1><p>{t.empty}</p><Link className="lm-s-btn lm-s-btn--primary" href={local('/autore')}>{t.submit}</Link></div></div>;
 
   return <div className="lm-store">
-    <section className="lm-s-banner">
-      <div className="lm-s-wrap lm-s-banner__grid">
-        <div className="lm-s-banner__copy">
-          <h1>{t.bannerTitle}</h1>
-          <p>{t.bannerCopy}</p>
-          <p className="lm-s-banner__price"><strong>4,99 €</strong> {t.perMonth}</p>
-          <div className="lm-s-banner__actions"><Link className="lm-s-btn lm-s-btn--primary" href={local('/plus')}>{t.tryPlus}</Link><Link className="lm-s-btn lm-s-btn--ghost" href={local('/catalogo')}>{t.browse}</Link></div>
-        </div>
-        <BookFlip books={flipBooks} locale={locale}/>
+    <section className="lm-s-hero">
+      <div className="lm-s-wrap lm-s-hero__copy">
+        <h1>{t.bannerTitle}</h1>
+        <p>{t.bannerCopy}</p>
+        <div className="lm-s-hero__actions"><p className="lm-s-banner__price"><strong>4,99 €</strong> {t.perMonth}</p><Link className="lm-s-btn lm-s-btn--primary" href={local('/plus')}>{t.tryPlus}</Link><Link className="lm-s-btn lm-s-btn--ghost" href={local('/catalogo')}>{t.browse}</Link></div>
       </div>
+      <BookRing books={ringBooks} locale={locale}/>
     </section>
 
     <div className="lm-s-wrap lm-s-body">
       <ChartsShelf locale={locale} lists={{sales:bestSellers,reviews:mostReviewed,new:newReleases,plus:plusPicks}}/>
+
+      <section className="lm-s-moment"><div className="lm-s-moment__copy"><h2>{t.momentTitle}</h2><p>{t.momentCopy}</p><Link className="lm-s-more" href={local('/catalogo?ordine=popolari')}>{t.seeAll}</Link></div><BookFlip books={flipBooks} locale={locale}/></section>
 
       {topCategories.length>0&&<div className="lm-s-cats">{topCategories.map(category=><section className="lm-s-section" key={category} aria-label={`${t.category} ${category}`}>
         <div className="lm-s-head"><h2>{t.category} {category}</h2><Link className="lm-s-more" href={local(`/catalogo?categoria=${encodeURIComponent(category)}`)}>{t.seeAll}</Link></div>

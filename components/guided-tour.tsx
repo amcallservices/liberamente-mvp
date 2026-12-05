@@ -11,6 +11,7 @@ const TOURS:Record<string,Tour>={
     it:[
       {title:'Benvenuto su LIBERAMENTE',body:'Qui trovi ebook di autori italiani indipendenti. In un minuto ti mostriamo come trovare, provare e comprare il tuo prossimo libro.'},
       {target:'.site-header form[role="search"]',title:'Cerca un libro',body:'Scrivi un titolo, un autore o un tema: la ricerca guarda in tutto il catalogo.'},
+      {target:'.lm-ring',title:'Lo scaffale 3D',body:'Trascina per far girare lo scaffale, passa sopra un libro per vederne titolo e autore, clicca per aprirlo.'},
       {target:'.lm-s-flip',title:'Sfoglia il libro',body:'Muovi il mouse sopra il libro per girarlo. Scorrendo la pagina, o con “Sfoglia il libro”, si apre; con le copertine piccole cambi titolo.'},
       {target:'.lm-tabs',title:'Scegli la classifica',body:'Passa tra più venduti, più recensiti, novità e titoli inclusi in Plus.'},
       {target:'.lm-s-cats',title:'Esplora per genere',body:'Qui trovi i libri più amati dei generi più ricchi del catalogo. Con “Vedi tutti” apri il genere completo.'},
@@ -22,6 +23,7 @@ const TOURS:Record<string,Tour>={
     en:[
       {title:'Welcome to LIBERAMENTE',body:'Ebooks by independent authors. In one minute we’ll show you how to find, try and buy your next book.'},
       {target:'.site-header form[role="search"]',title:'Search for a book',body:'Type a title, an author or a topic: the search covers the whole catalogue.'},
+      {target:'.lm-ring',title:'The 3D shelf',body:'Drag to turn the shelf, hover a book to see its title and author, click to open it.'},
       {target:'.lm-s-flip',title:'Leaf through the book',body:'Move your mouse over the book to turn it. Scroll down, or tap “Leaf through”, to open it; the small covers switch title.'},
       {target:'.lm-tabs',title:'Pick a list',body:'Switch between best sellers, top reviewed, new releases and titles included in Plus.'},
       {target:'.lm-s-cats',title:'Browse by genre',body:'The most loved books in the richest genres of the catalogue. “See all” opens the whole genre.'},
