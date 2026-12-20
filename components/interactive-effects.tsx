@@ -19,10 +19,13 @@ export function InteractiveEffects(){
       const viewport=window.innerHeight;
       const observer=new IntersectionObserver(entries=>{
         for(const entry of entries) if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
-      },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+      },{rootMargin:'0px 0px -8% 0px',threshold:0});
       targets.forEach(el=>{
         // Already on screen: show at once, never hide what the visitor is looking at.
-        if(el.getBoundingClientRect().top<viewport*.92){el.classList.add('is-visible');}
+        // Already on screen, or taller than the screen (a long list): show at once,
+        // never hide what the visitor is looking at or may scroll to.
+        const box=el.getBoundingClientRect();
+        if(box.top<viewport*.92||box.height>viewport*.8){el.classList.add('is-visible');}
         else{
           const siblings=el.parentElement?Array.from(el.parentElement.children):[];
           el.style.transitionDelay=`${Math.min(siblings.indexOf(el)%4,3)*70}ms`;
